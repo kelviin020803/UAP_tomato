@@ -5,10 +5,11 @@ Ukuran total berkas yang di-tracked ±42 MB (model `transfer.keras` 31,9 MB dan 
 
 ## 1. Upload ke GitHub (butuh akun GitHub)
 
-Buat repositori kosong baru di https://github.com/new (misalnya `klasifikasi-kematangan-tomat`), **tanpa** menambahkan README/license agar tidak bentrok, lalu jalankan dari folder proyek:
+Buat repositori kosong baru di https://github.com/new dengan nama **`klasifikasi-kematangan-tomat`**, visibilitas **Public**, **tanpa** menambahkan README/license agar tidak bentrok. Lalu jalankan dari folder proyek:
 
 ```powershell
-git remote add origin https://github.com/<USERNAME>/<NAMA-REPO>.git
+cd C:\Users\kelviin\Downloads\proyek_tomat\proyek_tomat_final\tomat
+git remote add origin https://github.com/kelviin020803/klasifikasi-kematangan-tomat.git
 git push -u origin main
 ```
 
@@ -21,7 +22,7 @@ Kalau belum pernah login Git di komputer ini, GitHub akan meminta kredensial:
 1. Buka https://share.streamlit.io dan login dengan akun GitHub yang sama.
 2. Klik **Create app** → **Deploy from a repo**.
 3. Isi:
-   - Repository: `<USERNAME>/<NAMA-REPO>`
+   - Repository: `kelviin020803/klasifikasi-kematangan-tomat`
    - Branch: `main`
    - Main file path: `streamlit_app.py`
 4. Klik **Deploy**. Build pertama biasanya 3–10 menit karena harus menginstal TensorFlow.
