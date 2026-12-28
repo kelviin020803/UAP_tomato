@@ -8,3 +8,4 @@ catatan/
 *.zip
 .DS_Store
 .streamlit/
+.agents/

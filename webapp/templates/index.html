@@ -5,17 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cek Tomat - Pemeriksa kematangan tomat</title>
   <meta name="description" content="Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='gaya.css') }}">
 </head>
 <body>
   <header class="atas">
     <div class="wadah atas-isi">
-      <a class="merek" href="#periksa">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8.5" fill="#e5392b"/><path d="M12 6.2c-1.6-.2-3-1.1-3.7-2.4 1.5-.4 3 .1 3.7 1.1.7-1 2.2-1.5 3.7-1.1-.7 1.3-2.1 2.2-3.7 2.4z" fill="#3a9d4f"/></svg>
-        Cek Tomat
+      <a class="merek" href="#periksa" aria-label="Cek Tomat beranda">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8.5" fill="#e5392b"/><path d="M12 6.2c-1.6-.2-3-1.1-3.7-2.4 1.5-.4 3 .1 3.7 1.1.7-1 2.2-1.5 3.7-1.1-.7 1.3-2.1 2.2-3.7 2.4z" fill="#34c759"/></svg>
+        <span>Cek Tomat</span>
       </a>
       <nav aria-label="Navigasi utama">
         <ul>
@@ -31,7 +28,8 @@
 
   <main>
     <section class="periksa wadah" id="periksa">
-      <h1>Pemeriksa kematangan tomat</h1>
+      <p class="eyebrow">Klasifikasi Citra Berbasis AI</p>
+      <h1>Pemeriksa kematangan tomat.</h1>
       <p class="lead">Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak. Penilaian dibuat oleh model klasifikasi citra yang dilatih dengan 7.164 foto tomat.</p>
 
       <div class="alat">
@@ -214,3 +212,4 @@
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
+

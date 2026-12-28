@@ -27,6 +27,31 @@ EKSTENSI = {".jpg", ".jpeg", ".jfif", ".png", ".webp", ".bmp"}
 
 st.set_page_config(page_title="Cek Tomat", page_icon="🍅", layout="wide")
 
+st.markdown('''
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+html, body, [class*="css"]  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif !important; }
+.stApp { background: #ffffff; color: #1d1d1f; }
+.block-container { max-width: 1120px; padding-top: 2.5rem; padding-bottom: 3rem; }
+h1 { font-weight: 700 !important; letter-spacing: -0.03em !important; color: #1d1d1f !important; }
+h2, h3 { font-weight: 600 !important; letter-spacing: -0.02em !important; color: #1d1d1f !important; }
+p, label, .stCaption { color: #6e6e73; }
+div[data-testid="stSidebar"] { background: #f5f5f7; border-right: 1px solid #e8e8ed; }
+div[data-testid="stSidebar"] * { font-size: 14px; }
+.stButton > button { border-radius: 980px; border: 1px solid #d2d2d7; color: #0071e3; background: transparent; padding: 0.55rem 1.2rem; font-weight: 400; min-height: 44px; }
+.stButton > button:hover { background: rgba(0,113,227,0.06); border-color: #0071e3; color: #0071e3; }
+.stButton > button[kind="primary"], .stButton > button[data-testid="baseButton-primary"] { background: #0071e3; color: #fff; border-color: #0071e3; }
+div[data-testid="stFileUploader"] section { border-radius: 16px; border: 1px dashed #d2d2d7; background: #fbfbfd; }
+div[data-testid="stImage"] img { border-radius: 18px; }
+div[data-testid="stMetric"] { background: #fbfbfd; border: 1px solid #e8e8ed; border-radius: 16px; padding: 12px 16px; }
+.stProgress > div > div > div > div { background-color: #0071e3; border-radius: 980px; }
+div[data-testid="stExpander"] { border: 1px solid #e8e8ed; border-radius: 16px; background: #fbfbfd; }
+small, .stCaption { color: #6e6e73 !important; }
+hr { border-color: #e8e8ed; }
+</style>
+''', unsafe_allow_html=True)
+
+
 
 @st.cache_resource(show_spinner="Memuat model...")
 def muat_semua():
@@ -131,8 +156,9 @@ MODEL = muat_semua()
 INFO = muat_info()
 DAFTAR, SUMBER = daftar_acak()
 
-st.title("🍅 Cek Tomat")
-st.caption("Klasifikasi kematangan tomat (Mentah, Matang, Terlalu matang, Rusak) dengan Grad-CAM.")
+st.markdown('<p style="color:#bf4800;font-weight:600;font-size:17px;margin-bottom:0;">Klasifikasi Citra Berbasis AI</p>', unsafe_allow_html=True)
+st.title("Pemeriksa kematangan tomat.")
+st.caption("Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak. Penilaian dibuat oleh model klasifikasi citra dengan Grad-CAM.")
 
 if not MODEL:
     st.error("Model belum tersedia. Pastikan folder models/ berisi file model .keras dan .meta.json.")
