@@ -29,7 +29,6 @@ st.set_page_config(page_title="Cek Tomat", page_icon="🍅", layout="wide")
 
 st.markdown('''
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 html, body, [class*="css"]  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif !important; }
 .stApp { background: #ffffff; color: #1d1d1f; }
 .block-container { max-width: 1120px; padding-top: 2.5rem; padding-bottom: 3rem; }
