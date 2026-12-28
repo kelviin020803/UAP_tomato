@@ -27,6 +27,42 @@ EKSTENSI = {".jpg", ".jpeg", ".jfif", ".png", ".webp", ".bmp"}
 
 st.set_page_config(page_title="Cek Tomat", layout="wide")
 
+st.markdown("""
+<style>
+html, body, [class*="css"], .stApp {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  color: #1d1d1f;
+}
+.stApp { background: #fff; }
+.block-container { max-width: 1120px; padding-top: 2.2rem; padding-bottom: 3rem; }
+h1, h2, h3 { font-weight: 700 !important; letter-spacing: -0.025em !important; color: #1d1d1f !important; }
+h1 { font-size: 2.75rem !important; line-height: 1.1 !important; }
+h2 { font-size: 1.5rem !important; }
+h3 { font-size: 1.1rem !important; }
+[data-testid="stSidebar"] { background: #f5f5f7; border-right: 1px solid #e8e8ed; }
+[data-testid="stSidebar"] * { font-size: 14px; }
+.stButton > button {
+  border-radius: 980px; border: 1px solid #d2d2d7; background: #fff; color: #0071e3;
+  min-height: 40px; padding: 0.45rem 1.2rem; font-weight: 400;
+  transition: background 0.2s, border-color 0.2s;
+}
+.stButton > button:hover { background: rgba(0,113,227,0.08); border-color: #0071e3; color: #0071e3; }
+.stButton > button[kind="primary"] { background: #0071e3; border-color: #0071e3; color: #fff; }
+.stButton > button[kind="primary"]:hover { background: #0077ed; border-color: #0077ed; color: #fff; }
+[data-testid="stRadio"] label { border-radius: 10px; }
+[data-testid="stFileUploader"] section {
+  border-radius: 16px; border: 1px dashed #d2d2d7; background: #fbfbfd;
+}
+[data-testid="stImage"] img { border-radius: 16px; }
+[data-testid="stMetric"] {
+  background: #fbfbfd; border: 1px solid #e8e8ed; border-radius: 14px; padding: 12px 16px;
+}
+[data-testid="stExpander"] { border: 1px solid #e8e8ed !important; border-radius: 14px; background: #fbfbfd; }
+hr { border-color: #e8e8ed; }
+</style>
+""", unsafe_allow_html=True)
+
 
 @st.cache_resource(show_spinner="Memuat model...")
 def muat_semua():
@@ -131,8 +167,14 @@ MODEL = muat_semua()
 INFO = muat_info()
 DAFTAR, SUMBER = daftar_acak()
 
-st.title("Pemeriksa kematangan tomat")
-st.caption("Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak. Penilaian dibuat oleh model klasifikasi citra yang dilatih dengan 7.164 foto tomat.")
+st.markdown('<p style="color:#bf4800;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">Ujian Akhir Praktikum &middot; Machine Learning</p>', unsafe_allow_html=True)
+st.title("Kematangan tomat, jelas dari satu foto.")
+st.caption("Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak. Penilaian dibuat oleh model klasifikasi citra yang dilatih dengan 7.164 foto tomat, lengkap dengan peta panas Grad-CAM.")
+m1, m2, m3, m4 = st.columns(4)
+m1.metric("Foto setelah dibersihkan", "7.164")
+m2.metric("Kelas kematangan", "4")
+m3.metric("Pilihan model", "3")
+m4.metric("Akurasi uji (gabungan)", "99,35%")
 
 if not MODEL:
     st.error("Model belum tersedia. Pastikan folder models/ berisi file model .keras dan .meta.json.")

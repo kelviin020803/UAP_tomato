@@ -6,27 +6,42 @@
   <title>Cek Tomat - Pemeriksa kematangan tomat</title>
   <meta name="description" content="Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak.">
   <link rel="stylesheet" href="{{ url_for('static', filename='gaya.css') }}">
+  <script>try { if (localStorage.getItem('tema') === 'gelap') document.documentElement.dataset.tema = 'gelap'; } catch (e) {}</script>
 </head>
 <body>
   <header class="atas">
     <div class="wadah atas-isi">
-      <a class="merek" href="#periksa">Cek Tomat</a>
+      <a class="merek" href="#periksa">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.6" r="8.2" fill="#e5392b"/><path d="M12 6.1c-1.7-.2-3.1-1.1-3.8-2.4 1.5-.4 3 .1 3.8 1.2.8-1.1 2.3-1.6 3.8-1.2-.7 1.3-2.1 2.2-3.8 2.4z" fill="#34c759"/></svg>
+        Cek Tomat
+      </a>
       <nav aria-label="Navigasi utama">
         <ul>
-          <li><a href="#periksa">Periksa</a></li>
+          <li><a href="#periksa" class="aktif">Periksa</a></li>
           <li><a href="#dataset">Dataset</a></li>
           <li><a href="#model">Model</a></li>
           <li><a href="#batasan">Batasan</a></li>
           <li><a href="#tentang">Tentang</a></li>
         </ul>
       </nav>
+      <button class="tema-tombol" type="button" id="tema-tombol" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+        <svg class="ikon-matahari" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ikon-bulan" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      </button>
     </div>
   </header>
 
   <main>
     <section class="periksa wadah" id="periksa">
-      <h1>Pemeriksa kematangan tomat</h1>
-      <p class="lead">Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak. Penilaian dibuat oleh model klasifikasi citra yang dilatih dengan 7.164 foto tomat.</p>
+      <p class="eyebrow">Ujian Akhir Praktikum &middot; Machine Learning</p>
+      <h1>Kematangan tomat, jelas dari satu foto.</h1>
+      <p class="lead">Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak. Penilaian dibuat oleh model klasifikasi citra yang dilatih dengan 7.164 foto tomat, lengkap dengan peta panas Grad-CAM.</p>
+      <div class="angka-utama" aria-label="Ringkasan proyek">
+        <div><b>7.164</b><span>foto setelah dibersihkan</span></div>
+        <div><b>4</b><span>kelas kematangan</span></div>
+        <div><b>3</b><span>pilihan model</span></div>
+        <div><b>99,35%</b><span>akurasi data uji (gabungan)</span></div>
+      </div>
 
       <div class="alat">
         <div class="kolom-foto">
@@ -132,6 +147,21 @@
           </div>
           <div class="banding" id="banding" hidden></div>
           <p class="catatan" id="uji-coba" hidden>Model yang berjalan masih versi uji coba, belum model final.</p>
+
+          <div class="kartu-spesifikasi" id="spesifikasi-model">
+            <div class="spes-kepala">
+              <span class="label-kecil">Model yang aktif</span>
+              <strong id="spes-nama">Gabungan</strong>
+            </div>
+            <div class="spes-grid">
+              <div><span>Ukuran input</span><b id="spes-ukuran">&mdash;</b></div>
+              <div><span>Akurasi uji</span><b id="spes-akurasi">&mdash;</b></div>
+              <div><span>F1 makro</span><b id="spes-f1">&mdash;</b></div>
+              <div><span>Parameter</span><b id="spes-parameter">&mdash;</b></div>
+            </div>
+            <p class="spes-catatan" id="spes-catatan">Rata-rata probabilitas dari CNN dan EfficientNetB0.</p>
+          </div>
+          <p class="pintasan">Pintasan: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> ganti model &middot; <kbd>R</kbd> reset</p>
         </div>
       </div>
     </section>
@@ -148,8 +178,9 @@
       </div>
     </section>
 
-    <section class="bagian abu" id="dataset">
+    <section class="bagian abu muncul" id="dataset">
       <div class="wadah teks">
+        <p class="nomor-bagian">01 / Data</p>
         <h2>Dataset</h2>
         <p>Foto berasal dari Tomatoes Dataset di Kaggle (diunggah oleh enalis): 7.226 foto berukuran 256 x 256 piksel dalam empat kelas. Sebanyak 62 foto kembar dibuang sebelum training, karena 13 di antaranya ada di bagian latih dan validasi sekaligus. Sisanya, 7.164 foto, dibagi per kelas menjadi data latih, validasi, dan uji dengan proporsi 70, 15, dan 15 persen.</p>
         <div class="gulung" id="tabel-data"><p class="catatan">Memuat data&hellip;</p></div>
@@ -157,8 +188,9 @@
       </div>
     </section>
 
-    <section class="bagian" id="model">
+    <section class="bagian muncul" id="model">
       <div class="wadah teks">
+        <p class="nomor-bagian">02 / Model</p>
         <h2>Model dan hasil pengujian</h2>
         <p>Dua model dilatih pada data yang sama. CNN dibuat sendiri dengan empat blok konvolusi dan dilatih dari awal pada foto 128 piksel. EfficientNetB0 memakai bobot ImageNet lalu disesuaikan pada foto 224 piksel. Pilihan Gabungan merata-ratakan probabilitas dari keduanya. Semua angka di bawah dihitung pada data uji yang tidak dipakai saat training maupun tuning.</p>
         <div class="gulung" id="tabel-model"><p class="catatan">Memuat hasil pengujian&hellip;</p></div>
@@ -172,15 +204,17 @@
       </div>
     </section>
 
-    <section class="bagian abu" id="peta">
+    <section class="bagian abu muncul" id="peta">
       <div class="wadah teks">
+        <p class="nomor-bagian">03 / Penjelasan</p>
         <h2>Membaca peta panas</h2>
         <p>Peta panas dibuat dengan Grad-CAM. Metode ini menghitung bagian foto yang paling memengaruhi skor kelas yang dipilih model, lalu mewarnainya dari kuning ke merah. Area yang menyala di tubuh tomat berarti model memang memperhatikan tomatnya. Kalau yang menyala latar atau bayangan, tebakan itu patut diragukan.</p>
       </div>
     </section>
 
-    <section class="bagian" id="batasan">
+    <section class="bagian muncul" id="batasan">
       <div class="wadah teks">
+        <p class="nomor-bagian">04 / Catatan</p>
         <h2>Batasan</h2>
         <ul>
           <li>Model dilatih dengan foto satu tomat di latar sederhana. Foto berisi banyak tomat atau latar ramai belum tentu dinilai dengan benar.</li>
@@ -192,8 +226,9 @@
       </div>
     </section>
 
-    <section class="bagian abu" id="tentang">
+    <section class="bagian abu muncul" id="tentang">
       <div class="wadah teks">
+        <p class="nomor-bagian">05 / Tentang</p>
         <h2>Tentang proyek</h2>
         <p>Dibuat untuk Ujian Akhir Praktikum Machine Learning, Laboratorium Informatika, Universitas Muhammadiyah Malang, tahun 2026. Model dibuat dengan TensorFlow dan Keras, aplikasinya dengan Flask.</p>
         {% if profil.nama %}<p>Disusun oleh {{ profil.nama }}{% if profil.nim %} ({{ profil.nim }}){% endif %}{% if profil.kelas %}, kelas {{ profil.kelas }}{% endif %}.</p>{% endif %}

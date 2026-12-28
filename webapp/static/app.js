@@ -452,16 +452,81 @@ function tabelModel(h) {
     const cm = m[k].confusion_matrix, tot = (i) => cm[i].reduce((a, b) => a + b, 0);
     const isi = cm.map((baris, i) => `<tr><th scope="row">${LABEL[URUTAN[i]]}</th>${baris.map((v, j) => {
       const a = (v / tot(i)).toFixed(2);
-      return `<td class="${i === j ? "benar" : ""}" style="background: rgba(0,113,227,${i === j ? a * 0.55 : Math.min(a * 3, 0.5)})">${v}</td>`;
+      const judul = `Sebenarnya ${LABEL[URUTAN[i]]}, ditebak ${LABEL[URUTAN[j]]}: ${v} foto`;
+      return `<td class="${i === j ? "benar" : ""}" title="${judul}" style="background: rgba(0,113,227,${i === j ? a * 0.55 : Math.min(a * 3, 0.5)})">${v}</td>`;
     }).join("")}<td>${tot(i)}</td></tr>`).join("");
     $("tabel-cm").innerHTML = `<table class="cm"><thead><tr><th>Sebenarnya \\ Tebakan</th>${URUTAN.map((k2) => `<th>${LABEL[k2]}</th>`).join("")}<th>Jumlah</th></tr></thead><tbody>${isi}</tbody></table>`;
   };
   pilih.addEventListener("change", (e) => gambar(e.target.value));
   gambar(urut[urut.length - 1]);
 }
+
+/* ---------- kartu spesifikasi mengikuti model yang dipilih ---------- */
+let infoServer = null;
+const UKURAN_MODEL = { cnn: "128 × 128 px", transfer: "224 × 224 px", gabungan: "128 & 224 px" };
+const KETERANGAN_MODEL = {
+  cnn: "CNN buatan sendiri, empat blok konvolusi, dilatih dari awal.",
+  transfer: "EfficientNetB0 dengan bobot ImageNet, disesuaikan pada dataset ini.",
+  gabungan: "Rata-rata probabilitas dari CNN dan EfficientNetB0."
+};
+function isiSpesifikasi() {
+  if (!$("spes-nama")) return;
+  const id = modelDipilih() || "gabungan";
+  $("spes-nama").textContent = namaModel(id);
+  $("spes-ukuran").textContent = UKURAN_MODEL[id] || "\u2013";
+  $("spes-catatan").textContent = KETERANGAN_MODEL[id] || "";
+  const m = infoServer && infoServer.hasil && infoServer.hasil.model ? infoServer.hasil.model[id] : null;
+  $("spes-akurasi").textContent = m && m.akurasi != null ? desimal(m.akurasi * 100, 2) + "%" : "\u2013";
+  $("spes-f1").textContent = m && m.f1_makro != null ? desimal(m.f1_makro, 4) : "\u2013";
+  $("spes-parameter").textContent = m && m.parameter != null ? bulat(m.parameter) : "\u2013";
+}
+document.querySelectorAll('input[name="model"]').forEach((r) => r.addEventListener("change", isiSpesifikasi));
+
 fetch("/api/info").then((r) => r.json()).then((info) => {
+  infoServer = info;
   if (info.data) tabelData(info.data); else $("tabel-data").innerHTML = '<p class="catatan" style="padding:12px 16px">Data belum tersedia.</p>';
   if (info.hasil) tabelModel(info.hasil); else $("tabel-model").innerHTML = '<p class="catatan" style="padding:12px 16px">Hasil pengujian belum tersedia.</p>';
   if (info.acak && info.acak.jumlah) $("acak-ket").textContent = `Foto diambil acak dari ${info.acak.sumber} (${bulat(info.acak.jumlah)} foto), yaitu foto yang tidak dipakai saat training.`;
   else { $("acak-tombol").disabled = true; $("acak-ket").textContent = "Dataset belum tersedia di server ini."; }
+  isiSpesifikasi();
 }).catch(() => { ["tabel-data", "tabel-model"].forEach((i) => ($(i).innerHTML = '<p class="catatan" style="padding:12px 16px">Data belum bisa dimuat.</p>')); });
+
+/* ---------- tema terang / gelap ---------- */
+const tombolTema = $("tema-tombol");
+if (tombolTema) tombolTema.addEventListener("click", () => {
+  const gelap = document.documentElement.dataset.tema !== "gelap";
+  if (gelap) document.documentElement.dataset.tema = "gelap";
+  else delete document.documentElement.dataset.tema;
+  try { localStorage.setItem("tema", gelap ? "gelap" : "terang"); } catch (e) {}
+});
+
+/* ---------- navigasi aktif & kemunculan bagian ---------- */
+if ("IntersectionObserver" in window) {
+  const px = new IntersectionObserver((entri) => {
+    entri.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("terlihat"); px.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".muncul").forEach((el) => px.observe(el));
+
+  const pandu = new IntersectionObserver((entri) => {
+    entri.forEach((e) => {
+      if (!e.isIntersecting) return;
+      document.querySelectorAll(".atas nav ul a").forEach((a) => a.classList.toggle("aktif", a.getAttribute("href") === "#" + e.target.id));
+    });
+  }, { rootMargin: "-20% 0px -65% 0px" });
+  ["periksa", "dataset", "model", "batasan", "tentang"].forEach((id) => { const el = $(id); if (el) pandu.observe(el); });
+} else {
+  document.querySelectorAll(".muncul").forEach((el) => el.classList.add("terlihat"));
+}
+
+/* ---------- pintasan papan ketik ---------- */
+document.addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "select" || tag === "textarea") return;
+  const model = [...document.querySelectorAll('.kolom-hasil input[name="model"]')];
+  if (["1", "2", "3"].includes(e.key) && model[Number(e.key) - 1]) {
+    const r = model[Number(e.key) - 1]; r.checked = true; r.dispatchEvent(new Event("change"));
+  } else if (e.key.toLowerCase() === "r") {
+    resetSemua();
+  }
+});
