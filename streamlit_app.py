@@ -176,7 +176,6 @@ MODEL = muat_semua()
 INFO = muat_info()
 DAFTAR, SUMBER = daftar_acak()
 
-st.markdown('<p style="color:#bf4800;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">Ujian Akhir Praktikum &middot; Machine Learning</p>', unsafe_allow_html=True)
 st.title("Kematangan tomat, jelas dari satu foto.")
 st.caption("Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak. Penilaian dibuat oleh model klasifikasi citra yang dilatih dengan 7.164 foto tomat, lengkap dengan peta panas Grad-CAM.")
 m1, m2, m3, m4 = st.columns(4)

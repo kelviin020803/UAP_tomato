@@ -147,7 +147,6 @@ html[data-tema="gelap"] .tema-tombol .ikon-bulan { display: block; }
 
 /* hero */
 .periksa { padding-top: 68px; padding-bottom: 84px; text-align: center; }
-.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--sorot); margin-bottom: 14px; }
 h1 { font-size: clamp(38px, 6.4vw, 64px); font-weight: 700; line-height: 1.07; letter-spacing: -0.035em; max-width: 15ch; margin: 0 auto; }
 .lead { margin: 20px auto 0; max-width: 700px; font-size: 19px; line-height: 1.48; color: var(--abu-teks); }
 .angka-utama {
