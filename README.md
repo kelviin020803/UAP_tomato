@@ -45,22 +45,22 @@ Menjalankan versi Streamlit (siap deploy ke Streamlit Community Cloud):
 streamlit run streamlit_app.py
 ```
 
-### Cara menjalankan di komputer ini (PowerShell, pakai venv)
+### Catatan versi Keras / TensorFlow
 
-File model disimpan dengan Keras 3.16 (TensorFlow 2.22), jadi pakai Python di folder `.venv`, bukan Python sistem:
+Berkas model disimpan dengan **Keras 3.16.0 / TensorFlow 2.22.0** (sesuai `requirements.txt`).
+Jika Python sistem memakai Keras lebih lama (mis. 3.13), saat memuat model akan muncul
+`TypeError: GlorotUniform.__init__() got an unexpected keyword argument 'input_axes'`.
+Pastikan dependensi terpasang di venv lalu jalankan perintah memakai Python venv tersebut:
 
 ```powershell
-cd C:\Users\kelviin\Downloads\proyek_tomat\proyek_tomat_final\tomat
-
-# Flask -> http://127.0.0.1:5000
-& "C:\Users\kelviin\Downloads\proyek_tomat\.venv\Scripts\python.exe" -m webapp.app
-
-# Streamlit -> http://localhost:8501 (jalankan di terminal terpisah)
-& "C:\Users\kelviin\Downloads\proyek_tomat\.venv\Scripts\python.exe" -m streamlit run streamlit_app.py
+# PowerShell (Windows)
+& "<path-ke-venv>\Scripts\python.exe" -m pip install -r requirements.txt
+& "<path-ke-venv>\Scripts\python.exe" -m webapp.app                      # Flask
+& "<path-ke-venv>\Scripts\python.exe" -m streamlit run streamlit_app.py  # Streamlit
 ```
 
-Kalau perlu menginstal ulang dependensi: `& "C:\Users\kelviin\Downloads\proyek_tomat\.venv\Scripts\python.exe" -m pip install -r requirements.txt`
-(launcher `pip.exe` di venv ini rusak, jadi selalu pakai `python -m pip`). Tekan `Ctrl+C` untuk berhenti, dan `Ctrl+F5` di browser setelah mengubah kode.
+Gunakan `python -m pip` (bukan `pip.exe` langsung) bila launcher venv bermasalah.
+Tekan `Ctrl+C` untuk berhenti dan `Ctrl+F5` di browser setelah mengubah kode (Flask mem-cache template saat `debug=False`).
 
 Mengulang seluruh eksperimen dari awal:
 
@@ -145,6 +145,15 @@ Training penuh disarankan di GPU (Google Colab, lihat `notebooks/latih_colab.ipy
 
 ## 5. Live Demo
 
-Link aplikasi: _isi setelah deploy_
+| Item | Tautan |
+|---|---|
+| **Aplikasi web (Streamlit Community Cloud)** | `https://<nama-app>.streamlit.app` _(diisi setelah deploy)_ |
+| **Repositori GitHub** | `https://github.com/kelviin020803/<nama-repositori>` _(diisi setelah push)_ |
+| **Aplikasi Flask (lokal)** | `http://localhost:5000` |
 
-Repositori: _isi dengan URL GitHub_
+Cara deploy sendiri (butuh akun GitHub): lihat [`DEPLOY.md`](DEPLOY.md). Ringkasnya:
+1. Buat repositori kosong di GitHub, lalu push seluruh isi folder proyek ini ke branch `main`.
+2. Buka [share.streamlit.io](https://share.streamlit.io) → **Create app** → pilih repositori tersebut, branch `main`, file utama `streamlit_app.py`.
+3. Setelah build selesai, salin URL `https://<nama-app>.streamlit.app` ke tabel di atas.
+
+Versi Streamlit memakai `src/umum.py`, `models/`, `results/`, dan `contoh_uji/` yang sama dengan versi Flask, serta menyediakan sakelar mode terang/gelap, pilihan model, peta panas Grad-CAM, perbandingan semua model, dan tombol salin ringkasan.
