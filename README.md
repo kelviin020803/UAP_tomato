@@ -45,6 +45,23 @@ Menjalankan versi Streamlit (siap deploy ke Streamlit Community Cloud):
 streamlit run streamlit_app.py
 ```
 
+### Cara menjalankan di komputer ini (PowerShell, pakai venv)
+
+File model disimpan dengan Keras 3.16 (TensorFlow 2.22), jadi pakai Python di folder `.venv`, bukan Python sistem:
+
+```powershell
+cd C:\Users\kelviin\Downloads\proyek_tomat\proyek_tomat_final\tomat
+
+# Flask -> http://127.0.0.1:5000
+& "C:\Users\kelviin\Downloads\proyek_tomat\.venv\Scripts\python.exe" -m webapp.app
+
+# Streamlit -> http://localhost:8501 (jalankan di terminal terpisah)
+& "C:\Users\kelviin\Downloads\proyek_tomat\.venv\Scripts\python.exe" -m streamlit run streamlit_app.py
+```
+
+Kalau perlu menginstal ulang dependensi: `& "C:\Users\kelviin\Downloads\proyek_tomat\.venv\Scripts\python.exe" -m pip install -r requirements.txt`
+(launcher `pip.exe` di venv ini rusak, jadi selalu pakai `python -m pip`). Tekan `Ctrl+C` untuk berhenti, dan `Ctrl+F5` di browser setelah mengubah kode.
+
 Mengulang seluruh eksperimen dari awal:
 
 ```bash
