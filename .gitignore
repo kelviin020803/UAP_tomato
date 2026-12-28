@@ -7,3 +7,4 @@ models/uji_*
 catatan/
 *.zip
 .DS_Store
+.streamlit/
