@@ -1,6 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const LABEL = { Unripe: "Mentah", Ripe: "Matang", Old: "Terlalu matang", Damaged: "Rusak" };
 const WARNA = { Unripe: "--hijau", Ripe: "--merah", Old: "--jingga", Damaged: "--abu" };
+const WARNA_LUNAK = { Unripe: "--hijau-soft", Ripe: "--merah-soft", Old: "--jingga-soft", Damaged: "--abu-soft" };
 const URUTAN = ["Unripe", "Ripe", "Old", "Damaged"];
 const SARAN = {
   Unripe: "Tomat masih hijau dan keras. Biarkan beberapa hari di suhu ruang.",
@@ -43,6 +44,9 @@ function kosongkanHasil() {
     b.querySelector(".angka").textContent = "0%";
   });
   $("putusan").classList.remove("berwarna");
+  $("putusan").style.removeProperty("--c"); $("putusan").style.removeProperty("--c-soft");
+  $("saran").style.removeProperty("--c");
+  document.querySelector(".kolom-hasil").removeAttribute("data-kelas");
   $("peringatan").hidden = true; $("info-asli").hidden = true;
   $("meta-nilai").hidden = true; $("meta-nilai").textContent = "";
   $("status-salin").textContent = "";
@@ -57,9 +61,14 @@ function isiBar(prob, kelas) {
   });
   const p = $("putusan");
   p.style.setProperty("--c", `var(${WARNA[kelas]})`);
+  p.style.setProperty("--c-soft", `var(${WARNA_LUNAK[kelas]})`);
+  p.classList.remove("berwarna");
+  void p.offsetWidth;
   p.classList.add("berwarna");
   p.textContent = LABEL[kelas];
+  $("saran").style.setProperty("--c", `var(${WARNA[kelas]})`);
   $("saran").textContent = SARAN[kelas];
+  document.querySelector(".kolom-hasil").dataset.kelas = kelas;
 }
 function isiHasil(d, kelasAsli) {
   isiBar(d.prob, d.kelas);
@@ -391,7 +400,12 @@ $("tombol-salin").addEventListener("click", async () => {
     document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
     $("status-salin").textContent = "Ringkasan disalin.";
   }
-  setTimeout(() => { if ($("status-salin").textContent === "Ringkasan disalin.") $("status-salin").textContent = ""; }, 1800);
+  const b = $("tombol-salin");
+  b.textContent = "Tersalin ✓"; b.classList.add("berhasil");
+  setTimeout(() => {
+    b.textContent = "Salin ringkasan"; b.classList.remove("berhasil");
+    if ($("status-salin").textContent === "Ringkasan disalin.") $("status-salin").textContent = "";
+  }, 1800);
 });
 
 /* ---------- bandingkan semua model pada foto yang sama ---------- */
@@ -430,7 +444,7 @@ $("tombol-banding").addEventListener("click", async () => {
 /* ---------- tabel data, hasil uji, matriks kebingungan ---------- */
 const NAMA = { cnn: "CNN", transfer: "EfficientNetB0", gabungan: "Gabungan" };
 function tabelData(d) {
-  const baris = URUTAN.map((k) => `<tr><th scope="row">${LABEL[k]} (${k})</th><td>${bulat(d.per_kelas[k])}</td><td>${bulat(d.per_split_kelas.train[k])}</td><td>${bulat(d.per_split_kelas.val[k])}</td><td>${bulat(d.per_split_kelas.test[k])}</td></tr>`).join("");
+  const baris = URUTAN.map((k) => `<tr><th scope="row"><span class="tabel-titik" style="--c: var(${WARNA[k]}); --c-soft: var(${WARNA_LUNAK[k]})">${LABEL[k]} (${k})</span></th><td>${bulat(d.per_kelas[k])}</td><td>${bulat(d.per_split_kelas.train[k])}</td><td>${bulat(d.per_split_kelas.val[k])}</td><td>${bulat(d.per_split_kelas.test[k])}</td></tr>`).join("");
   $("tabel-data").innerHTML = `<table><thead><tr><th>Kelas</th><th>Jumlah</th><th>Latih</th><th>Validasi</th><th>Uji</th></tr></thead><tbody>${baris}
     <tr class="jumlah"><th scope="row">Total</th><td>${bulat(d.total_bersih)}</td><td>${bulat(d.per_split.train)}</td><td>${bulat(d.per_split.val)}</td><td>${bulat(d.per_split.test)}</td></tr></tbody></table>`;
 }
@@ -457,6 +471,7 @@ function tabelModel(h) {
     }).join("")}<td>${tot(i)}</td></tr>`).join("");
     $("tabel-cm").innerHTML = `<table class="cm"><thead><tr><th>Sebenarnya \\ Tebakan</th>${URUTAN.map((k2) => `<th>${LABEL[k2]}</th>`).join("")}<th>Jumlah</th></tr></thead><tbody>${isi}</tbody></table>`;
   };
+  pasangSegmen();
   pilih.addEventListener("change", (e) => gambar(e.target.value));
   gambar(urut[urut.length - 1]);
 }
@@ -472,6 +487,7 @@ const KETERANGAN_MODEL = {
 function isiSpesifikasi() {
   if (!$("spes-nama")) return;
   const id = modelDipilih() || "gabungan";
+  $("spesifikasi-model").dataset.model = id;
   $("spes-nama").textContent = namaModel(id);
   $("spes-ukuran").textContent = UKURAN_MODEL[id] || "\u2013";
   $("spes-catatan").textContent = KETERANGAN_MODEL[id] || "";
@@ -530,3 +546,87 @@ document.addEventListener("keydown", (e) => {
     resetSemua();
   }
 });
+
+/* ---------- detail mikro: riak tombol, segmen meluncur, progres gulir, sorotan kartu ---------- */
+document.addEventListener("pointerdown", (e) => {
+  if (kurangGerak) return;
+  const b = e.target.closest(".btn");
+  if (!b || b.disabled) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2;
+  const riak = document.createElement("span");
+  riak.className = "ripple";
+  riak.style.width = riak.style.height = s + "px";
+  riak.style.left = (e.clientX - r.left - s / 2) + "px";
+  riak.style.top = (e.clientY - r.top - s / 2) + "px";
+  b.appendChild(riak);
+  riak.addEventListener("animationend", () => riak.remove());
+});
+
+function pasangSegmen() {
+  document.querySelectorAll(".segmen").forEach((seg) => {
+    if (seg.querySelector(".segmen-pilih")) return;
+    const penanda = document.createElement("span");
+    penanda.className = "segmen-pilih";
+    seg.insertBefore(penanda, seg.firstChild);
+    seg.classList.add("segmen-hidup");
+    const gerak = () => {
+      const cek = seg.querySelector("input:checked");
+      const lab = cek ? seg.querySelector('label[for="' + cek.id + '"]') : null;
+      if (!lab) { penanda.style.opacity = "0"; return; }
+      const s = seg.getBoundingClientRect(), r = lab.getBoundingClientRect();
+      penanda.style.opacity = "1";
+      penanda.style.setProperty("--x", (r.left - s.left) + "px");
+      penanda.style.setProperty("--w", r.width + "px");
+      penanda.style.setProperty("--h", r.height + "px");
+    };
+    seg.addEventListener("change", gerak);
+    addEventListener("resize", gerak);
+    requestAnimationFrame(gerak);
+  });
+}
+pasangSegmen();
+
+const garisProgres = $("garis-progres");
+if (garisProgres) {
+  const perbaruiProgres = () => {
+    const maks = document.documentElement.scrollHeight - innerHeight;
+    garisProgres.style.width = (maks > 0 ? Math.min(100, (scrollY / maks) * 100) : 0) + "%";
+  };
+  addEventListener("scroll", perbaruiProgres, { passive: true });
+  addEventListener("resize", perbaruiProgres);
+  perbaruiProgres();
+}
+
+const kartuAlat = document.querySelector(".alat");
+if (kartuAlat && !kurangGerak) kartuAlat.addEventListener("pointermove", (e) => {
+  const r = kartuAlat.getBoundingClientRect();
+  kartuAlat.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  kartuAlat.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+
+const angkaUtama = $("angka-utama");
+if (angkaUtama && !kurangGerak) {
+  const hitungAngka = () => {
+    angkaUtama.classList.add("terlihat");
+    angkaUtama.querySelectorAll("b[data-hitung]").forEach((el, i) => {
+      const nilai = Number(el.dataset.hitung.replace(",", "."));
+      const ribu = el.hasAttribute("data-ribu"), persen = el.hasAttribute("data-persen");
+      const mulai = performance.now() + i * 90, lama = 850;
+      const langkah = (t) => {
+        const x = Math.min(Math.max((t - mulai) / lama, 0), 1);
+        const v = nilai * (1 - Math.pow(1 - x, 3));
+        el.textContent = ribu ? bulat(Math.round(v))
+          : persen ? desimal(v, 2) + "%" : String(Math.round(v));
+        if (x < 1) requestAnimationFrame(langkah);
+        else el.textContent = ribu ? "7.164" : persen ? "99,35%" : String(nilai);
+      };
+      requestAnimationFrame(langkah);
+    });
+  };
+  if ("IntersectionObserver" in window) {
+    const px = new IntersectionObserver((entri) => {
+      entri.forEach((e) => { if (e.isIntersecting) { hitungAngka(); px.disconnect(); } });
+    }, { threshold: 0.3 });
+    px.observe(angkaUtama);
+  } else hitungAngka();
+} else if (angkaUtama) angkaUtama.classList.add("terlihat");

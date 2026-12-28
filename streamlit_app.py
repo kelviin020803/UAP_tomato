@@ -34,7 +34,13 @@ html, body, [class*="css"], .stApp {
   -webkit-font-smoothing: antialiased;
   color: #1d1d1f;
 }
-.stApp { background: #fff; }
+.stApp {
+  background:
+    radial-gradient(58% 42% at 8% -4%, rgba(229,57,43,0.09), transparent 72%),
+    radial-gradient(52% 40% at 95% 2%, rgba(0,113,227,0.10), transparent 74%),
+    radial-gradient(46% 40% at 82% 96%, rgba(245,158,11,0.07), transparent 72%),
+    #fff;
+}
 .block-container { max-width: 1120px; padding-top: 2.2rem; padding-bottom: 3rem; }
 h1, h2, h3 { font-weight: 700 !important; letter-spacing: -0.025em !important; color: #1d1d1f !important; }
 h1 { font-size: 2.75rem !important; line-height: 1.1 !important; }
@@ -45,19 +51,22 @@ h3 { font-size: 1.1rem !important; }
 .stButton > button {
   border-radius: 980px; border: 1px solid #d2d2d7; background: #fff; color: #0071e3;
   min-height: 40px; padding: 0.45rem 1.2rem; font-weight: 400;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
-.stButton > button:hover { background: rgba(0,113,227,0.08); border-color: #0071e3; color: #0071e3; }
-.stButton > button[kind="primary"] { background: #0071e3; border-color: #0071e3; color: #fff; }
-.stButton > button[kind="primary"]:hover { background: #0077ed; border-color: #0077ed; color: #fff; }
+.stButton > button:hover { background: rgba(0,113,227,0.08); border-color: #0071e3; color: #0071e3; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.stButton > button:active { transform: scale(0.97); }
+.stButton > button[kind="primary"] { background: linear-gradient(180deg, #0077ed, #0071e3); border-color: #0071e3; color: #fff; box-shadow: 0 3px 12px rgba(0,113,227,0.24); }
+.stButton > button[kind="primary"]:hover { background: #0077ed; border-color: #0077ed; color: #fff; box-shadow: 0 6px 18px rgba(0,113,227,0.32); }
 [data-testid="stRadio"] label { border-radius: 10px; }
 [data-testid="stFileUploader"] section {
   border-radius: 16px; border: 1px dashed #d2d2d7; background: #fbfbfd;
 }
 [data-testid="stImage"] img { border-radius: 16px; }
 [data-testid="stMetric"] {
-  background: #fbfbfd; border: 1px solid #e8e8ed; border-radius: 14px; padding: 12px 16px;
+  background: rgba(251,251,253,0.9); border: 1px solid #e8e8ed; border-radius: 14px; padding: 12px 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
+[data-testid="stMetric"]:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
 [data-testid="stExpander"] { border: 1px solid #e8e8ed !important; border-radius: 14px; background: #fbfbfd; }
 hr { border-color: #e8e8ed; }
 </style>

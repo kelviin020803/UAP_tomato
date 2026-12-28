@@ -9,6 +9,14 @@
   <script>try { if (localStorage.getItem('tema') === 'gelap') document.documentElement.dataset.tema = 'gelap'; } catch (e) {}</script>
 </head>
 <body>
+  <div class="latar-hias" aria-hidden="true">
+    <div class="latar-grid"></div>
+    <div class="latar-orba orba-a"></div>
+    <div class="latar-orba orba-b"></div>
+    <div class="latar-orba orba-c"></div>
+  </div>
+  <div class="garis-progres" id="garis-progres" aria-hidden="true"></div>
+
   <header class="atas">
     <div class="wadah atas-isi">
       <a class="merek" href="#periksa">
@@ -36,11 +44,11 @@
       <p class="eyebrow">Ujian Akhir Praktikum &middot; Machine Learning</p>
       <h1>Kematangan tomat, jelas dari satu foto.</h1>
       <p class="lead">Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak. Penilaian dibuat oleh model klasifikasi citra yang dilatih dengan 7.164 foto tomat, lengkap dengan peta panas Grad-CAM.</p>
-      <div class="angka-utama" aria-label="Ringkasan proyek">
-        <div><b>7.164</b><span>foto setelah dibersihkan</span></div>
-        <div><b>4</b><span>kelas kematangan</span></div>
-        <div><b>3</b><span>pilihan model</span></div>
-        <div><b>99,35%</b><span>akurasi data uji (gabungan)</span></div>
+      <div class="angka-utama" id="angka-utama" aria-label="Ringkasan proyek">
+        <div style="--w: var(--merah)"><b data-hitung="7164" data-ribu>7.164</b><span>foto setelah dibersihkan</span></div>
+        <div style="--w: var(--hijau)"><b data-hitung="4">4</b><span>kelas kematangan</span></div>
+        <div style="--w: var(--biru)"><b data-hitung="3">3</b><span>pilihan model</span></div>
+        <div style="--w: var(--jingga)"><b data-hitung="99,35" data-persen>99,35%</b><span>akurasi data uji (gabungan)</span></div>
       </div>
 
       <div class="alat">
@@ -56,6 +64,7 @@
 
           <div class="bingkai" id="bingkai">
             <div class="kosong" id="kosong">
+              <svg class="kosong-ikon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 17 5-4.5 3.2 2.8 3-2.6 4.8 4.3"/></svg>
               <p class="kosong-judul" id="kosong-judul">Seret foto atau file ZIP ke sini</p>
               <p id="kosong-ket">Satu foto menampilkan peta panas. Beberapa foto atau ZIP diproses sekaligus.</p>
             </div>
@@ -131,7 +140,7 @@
           <p class="info-asli" id="info-asli" hidden></p>
           <div class="deret">
             {% for kelas, nama, warna in [('Unripe','Mentah','--hijau'),('Ripe','Matang','--merah'),('Old','Terlalu matang','--jingga'),('Damaged','Rusak','--abu')] %}
-            <div class="baris" data-kelas="{{ kelas }}" style="--c: var({{ warna }})">
+            <div class="baris" data-kelas="{{ kelas }}" style="--c: var({{ warna }}); --c-soft: var({{ warna }}-soft)">
               <span class="nama">{{ nama }}</span>
               <span class="batang"><span class="isi"></span></span>
               <span class="angka">0%</span>
