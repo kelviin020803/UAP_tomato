@@ -32,7 +32,7 @@ Kalau belum pernah login Git di komputer ini, GitHub akan meminta kredensial:
    - Branch: `main`
    - Main file path: `streamlit_app.py`
 4. Klik **Deploy**. Build pertama biasanya 3–10 menit karena harus menginstal TensorFlow.
-5. Setelah status *Running*, salin URL `https://<nama-app>.streamlit.app` ke bagian **5. Live Demo** di `README.md`, commit, lalu push ulang.
+5. Setelah status *Running*, salin URL ke bagian **5. Live Demo** di `README.md`, commit, lalu push ulang. Demo proyek ini: **https://uaptomato.streamlit.app/**
 
 Yang dipakai aplikasi Streamlit di Cloud: `streamlit_app.py`, `src/umum.py`, `requirements.txt`, `models/`, `results/`, `data/split.csv`, `contoh_uji/`, dan `.streamlit/config.toml`.
 Contoh acak otomatis memakai `contoh_uji/` bila folder `data/raw/` tidak ada di Cloud (sudah dirancang demikian).

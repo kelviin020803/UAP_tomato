@@ -147,7 +147,7 @@ Training penuh disarankan di GPU (Google Colab, lihat `notebooks/latih_colab.ipy
 
 | Item | Tautan |
 |---|---|
-| **Aplikasi web (Streamlit Community Cloud)** | `https://<nama-app>.streamlit.app` _(diisi setelah deploy)_ |
+| **Aplikasi web (Streamlit Community Cloud)** | **https://uaptomato.streamlit.app/** |
 | **Repositori GitHub** | https://github.com/kelviin020803/UAP_tomato |
 | **Aplikasi Flask (lokal)** | `http://localhost:5000` |
 
