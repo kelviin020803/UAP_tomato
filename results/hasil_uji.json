@@ -1,0 +1,198 @@
+{
+  "jumlah_uji": 1075,
+  "kelas": [
+    "Unripe",
+    "Ripe",
+    "Old",
+    "Damaged"
+  ],
+  "model": {
+    "cnn": {
+      "nama_berkas": "cnn",
+      "ukuran_gambar": 128,
+      "parameter": 797156,
+      "ukuran_mb": 9.7,
+      "ms_per_gambar": 4.78,
+      "uji_cepat": false,
+      "akurasi": 0.9813953488372092,
+      "precision_makro": 0.9753521657465777,
+      "recall_makro": 0.9788139412111434,
+      "f1_makro": 0.9770154801866726,
+      "per_kelas": {
+        "Unripe": {
+          "precision": 0.9922779922779923,
+          "recall": 0.9846743295019157,
+          "f1": 0.9884615384615385,
+          "jumlah": 261
+        },
+        "Ripe": {
+          "precision": 0.9939024390243902,
+          "recall": 0.9908814589665653,
+          "f1": 0.9923896499238964,
+          "jumlah": 329
+        },
+        "Old": {
+          "precision": 0.9848484848484849,
+          "recall": 0.9789156626506024,
+          "f1": 0.9818731117824774,
+          "jumlah": 332
+        },
+        "Damaged": {
+          "precision": 0.930379746835443,
+          "recall": 0.9607843137254902,
+          "f1": 0.9453376205787781,
+          "jumlah": 153
+        }
+      },
+      "confusion_matrix": [
+        [
+          257,
+          1,
+          0,
+          3
+        ],
+        [
+          0,
+          326,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          325,
+          7
+        ],
+        [
+          2,
+          1,
+          3,
+          147
+        ]
+      ]
+    },
+    "transfer": {
+      "nama_berkas": "transfer",
+      "ukuran_gambar": 224,
+      "parameter": 4054695,
+      "ukuran_mb": 33.4,
+      "ms_per_gambar": 8.5,
+      "uji_cepat": false,
+      "akurasi": 0.986046511627907,
+      "precision_makro": 0.980745271265149,
+      "recall_makro": 0.9877963789121562,
+      "f1_makro": 0.9840503492213757,
+      "per_kelas": {
+        "Unripe": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "jumlah": 261
+        },
+        "Ripe": {
+          "precision": 1.0,
+          "recall": 0.9878419452887538,
+          "f1": 0.9938837920489296,
+          "jumlah": 329
+        },
+        "Old": {
+          "precision": 0.9847094801223242,
+          "recall": 0.9698795180722891,
+          "f1": 0.9772382397572079,
+          "jumlah": 332
+        },
+        "Damaged": {
+          "precision": 0.9382716049382716,
+          "recall": 0.9934640522875817,
+          "f1": 0.9650793650793651,
+          "jumlah": 153
+        }
+      },
+      "confusion_matrix": [
+        [
+          261,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          325,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          322,
+          10
+        ],
+        [
+          0,
+          0,
+          1,
+          152
+        ]
+      ]
+    },
+    "gabungan": {
+      "nama_berkas": "rata-rata probabilitas cnn dan transfer",
+      "akurasi": 0.9934883720930232,
+      "precision_makro": 0.9897418031200402,
+      "recall_makro": 0.9938479407827387,
+      "f1_makro": 0.9917174516587053,
+      "per_kelas": {
+        "Unripe": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "jumlah": 261
+        },
+        "Ripe": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "jumlah": 329
+        },
+        "Old": {
+          "precision": 0.9969418960244648,
+          "recall": 0.9819277108433735,
+          "f1": 0.9893778452200304,
+          "jumlah": 332
+        },
+        "Damaged": {
+          "precision": 0.9620253164556962,
+          "recall": 0.9934640522875817,
+          "f1": 0.977491961414791,
+          "jumlah": 153
+        }
+      },
+      "confusion_matrix": [
+        [
+          261,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          329,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          326,
+          6
+        ],
+        [
+          0,
+          0,
+          1,
+          152
+        ]
+      ]
+    }
+  }
+}

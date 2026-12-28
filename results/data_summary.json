@@ -1,0 +1,36 @@
+{
+  "total_awal": 7226,
+  "duplikat_dibuang": 62,
+  "total_bersih": 7164,
+  "per_kelas": {
+    "Unripe": 1741,
+    "Ripe": 2189,
+    "Old": 2213,
+    "Damaged": 1021
+  },
+  "per_split": {
+    "train": 5014,
+    "test": 1075,
+    "val": 1075
+  },
+  "per_split_kelas": {
+    "train": {
+      "Unripe": 1218,
+      "Ripe": 1532,
+      "Old": 1549,
+      "Damaged": 715
+    },
+    "val": {
+      "Unripe": 262,
+      "Ripe": 328,
+      "Old": 332,
+      "Damaged": 153
+    },
+    "test": {
+      "Unripe": 261,
+      "Ripe": 329,
+      "Old": 332,
+      "Damaged": 153
+    }
+  }
+}

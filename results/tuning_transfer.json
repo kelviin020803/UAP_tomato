@@ -1,0 +1,35 @@
+{
+  "model": "transfer",
+  "percobaan": [
+    {
+      "lr_tahap2": 0.0001,
+      "dropout": 0.2,
+      "val_acc": 0.9646511627906976,
+      "val_f1_makro": 0.9604886161554256
+    },
+    {
+      "lr_tahap2": 0.0001,
+      "dropout": 0.4,
+      "val_acc": 0.9637209302325581,
+      "val_f1_makro": 0.9595995533142371
+    },
+    {
+      "lr_tahap2": 3e-05,
+      "dropout": 0.2,
+      "val_acc": 0.9413953488372093,
+      "val_f1_makro": 0.9354085768699228
+    },
+    {
+      "lr_tahap2": 3e-05,
+      "dropout": 0.4,
+      "val_acc": 0.9395348837209302,
+      "val_f1_makro": 0.9340145208984845
+    }
+  ],
+  "terbaik": {
+    "lr_tahap2": 0.0001,
+    "dropout": 0.2,
+    "val_acc": 0.9646511627906976,
+    "val_f1_makro": 0.9604886161554256
+  }
+}

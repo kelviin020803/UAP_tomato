@@ -1,0 +1,26 @@
+{
+  "nama": "transfer",
+  "jenis": "transfer",
+  "ukuran": 224,
+  "kelas": [
+    "Unripe",
+    "Ripe",
+    "Old",
+    "Damaged"
+  ],
+  "lapisan_gradcam": "top_activation",
+  "pretrained": true,
+  "hyperparameter": {
+    "lr": 0.001,
+    "lr_tahap2": 0.0001,
+    "dropout": 0.2,
+    "batch": 32,
+    "epoch": 5,
+    "epoch_tahap2": 15
+  },
+  "hasil_val": {
+    "val_acc": 0.9888372093023255,
+    "val_f1_makro": 0.9864634384132669
+  },
+  "uji_cepat": false
+}

@@ -1,0 +1,26 @@
+{
+  "nama": "cnn",
+  "jenis": "cnn",
+  "ukuran": 128,
+  "kelas": [
+    "Unripe",
+    "Ripe",
+    "Old",
+    "Damaged"
+  ],
+  "lapisan_gradcam": "aktivasi_akhir",
+  "pretrained": false,
+  "hyperparameter": {
+    "lr": 0.0005,
+    "lr_tahap2": null,
+    "dropout": 0.5,
+    "batch": 32,
+    "epoch": 40,
+    "epoch_tahap2": null
+  },
+  "hasil_val": {
+    "val_acc": 0.9748837209302326,
+    "val_f1_makro": 0.9717522909401016
+  },
+  "uji_cepat": false
+}

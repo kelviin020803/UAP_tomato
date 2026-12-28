@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Tomat - Pemeriksa kematangan tomat</title>
+  <meta name="description" content="Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='gaya.css') }}">
+</head>
+<body>
+  <header class="atas">
+    <div class="wadah atas-isi">
+      <a class="merek" href="#periksa">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8.5" fill="#e5392b"/><path d="M12 6.2c-1.6-.2-3-1.1-3.7-2.4 1.5-.4 3 .1 3.7 1.1.7-1 2.2-1.5 3.7-1.1-.7 1.3-2.1 2.2-3.7 2.4z" fill="#3a9d4f"/></svg>
+        Cek Tomat
+      </a>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="#periksa">Periksa</a></li>
+          <li><a href="#dataset">Dataset</a></li>
+          <li><a href="#model">Model</a></li>
+          <li><a href="#batasan">Batasan</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="periksa wadah" id="periksa">
+      <h1>Pemeriksa kematangan tomat</h1>
+      <p class="lead">Unggah foto satu tomat untuk mengetahui apakah tomat itu mentah, matang, terlalu matang, atau rusak. Penilaian dibuat oleh model klasifikasi citra yang dilatih dengan 7.164 foto tomat.</p>
+
+      <div class="alat">
+        <div class="kolom-foto">
+          <div class="baris-model">
+            <span class="label-kecil" id="label-sumber">Sumber foto</span>
+            <fieldset class="segmen" aria-labelledby="label-sumber">
+              <input type="radio" name="sumber" id="s-unggah" value="unggah" class="sr" checked><label for="s-unggah">Unggah</label>
+              <input type="radio" name="sumber" id="s-dataset" value="dataset" class="sr"><label for="s-dataset">Dataset</label>
+              <input type="radio" name="sumber" id="s-kamera" value="kamera" class="sr"><label for="s-kamera">Kamera</label>
+            </fieldset>
+          </div>
+
+          <div class="bingkai" id="bingkai">
+            <div class="kosong" id="kosong">
+              <p class="kosong-judul" id="kosong-judul">Seret foto atau file ZIP ke sini</p>
+              <p id="kosong-ket">Satu foto menampilkan peta panas. Beberapa foto atau ZIP diproses sekaligus.</p>
+            </div>
+            <img id="foto-asli" alt="Foto tomat yang dinilai" hidden>
+            <img id="foto-peta" alt="Foto yang sama dengan peta panas Grad-CAM" hidden>
+            <video id="video" playsinline muted hidden></video>
+            <div class="panduan" id="panduan" hidden><span>Area yang dinilai</span></div>
+            <p class="menilai" id="menilai" hidden>Memproses foto&hellip;</p>
+          </div>
+
+          <div class="geser" id="geser" hidden>
+            <label for="rentang">Peta panas Grad-CAM (geser untuk membandingkan dengan foto asli)</label>
+            <input type="range" id="rentang" min="0" max="100" value="0">
+          </div>
+
+          <div class="panel" id="panel-unggah">
+            <div class="tombol">
+              <input type="file" id="berkas" accept="image/*,.zip,application/zip" multiple class="sr">
+              <label class="btn utama" for="berkas">Pilih foto atau ZIP</label>
+              <button class="btn" type="button" id="tombol-reset" title="Bersihkan foto dan hasil untuk mulai ulang">Reset</button>
+            </div>
+            <p class="catatan">JPG, PNG, atau ZIP berisi foto. Maksimal 100 foto per unggahan, 5 MB per foto, 60 MB total.</p>
+          </div>
+
+          <div class="panel" id="panel-dataset" hidden>
+            <div class="tombol">
+              <label class="pilih"><span>Kelas</span>
+                <select id="acak-kelas">
+                  <option value="">Semua kelas</option>
+                  <option value="Unripe">Mentah</option><option value="Ripe">Matang</option>
+                  <option value="Old">Terlalu matang</option><option value="Damaged">Rusak</option>
+                </select></label>
+              <label class="pilih"><span>Jumlah</span>
+                <select id="acak-jumlah"><option value="1">1 foto</option><option value="10">10 foto</option><option value="25">25 foto</option><option value="50">50 foto</option></select></label>
+              <button class="btn utama" type="button" id="acak-tombol">Ambil acak</button>
+              <button class="btn" type="button" id="tombol-reset-dataset" title="Bersihkan foto dan hasil untuk mulai ulang">Reset</button>
+            </div>
+            <p class="catatan" id="acak-ket">Foto diambil acak dari data uji, yaitu foto yang tidak dipakai saat training.</p>
+          </div>
+
+          <div class="panel" id="panel-kamera" hidden>
+            <div class="tombol">
+              <button class="btn utama" type="button" id="kamera-nyala">Nyalakan kamera</button>
+              <button class="btn" type="button" id="kamera-tangkap" hidden>Tangkap dan analisis</button>
+              <button class="btn" type="button" id="kamera-mati" hidden>Matikan</button>
+              <button class="btn" type="button" id="tombol-reset-kamera" title="Bersihkan foto dan hasil untuk mulai ulang">Reset</button>
+            </div>
+            <p class="catatan">Penilaian berjalan terus selama kamera menyala. Arahkan satu tomat ke dalam kotak. Model CNN paling cepat untuk mode ini.</p>
+          </div>
+          <p class="galat" id="galat" role="alert" hidden></p>
+        </div>
+
+        <div class="kolom-hasil" aria-live="polite">
+          {% if pilihan|length > 1 %}
+          {% set singkat = {'cnn': 'CNN', 'transfer': 'EfficientNet', 'gabungan': 'Gabungan'} %}
+          <div class="baris-model">
+            <span class="label-kecil" id="label-model">Model</span>
+            <fieldset class="segmen" aria-labelledby="label-model">
+              {% for id, nama in pilihan %}
+              <input type="radio" name="model" id="m-{{ id }}" value="{{ id }}" class="sr" {{ 'checked' if loop.last else '' }}>
+              <label for="m-{{ id }}">{{ singkat[id] }}</label>
+              {% endfor %}
+            </fieldset>
+          </div>
+          {% else %}
+          <input type="hidden" name="model" value="{{ pilihan[0][0] if pilihan else '' }}">
+          {% endif %}
+
+          <p class="label-kecil">Hasil penilaian</p>
+          <p class="putusan" id="putusan">Belum ada foto</p>
+          <p class="yakin" id="yakin">Pilih sumber foto untuk memulai.</p>
+          <p class="meta-nilai" id="meta-nilai" hidden></p>
+          <p class="info-asli" id="info-asli" hidden></p>
+          <div class="deret">
+            {% for kelas, nama, warna in [('Unripe','Mentah','--hijau'),('Ripe','Matang','--merah'),('Old','Terlalu matang','--jingga'),('Damaged','Rusak','--abu')] %}
+            <div class="baris" data-kelas="{{ kelas }}" style="--c: var({{ warna }})">
+              <span class="nama">{{ nama }}</span>
+              <span class="batang"><span class="isi"></span></span>
+              <span class="angka">0%</span>
+            </div>
+            {% endfor %}
+          </div>
+          <p class="saran" id="saran"></p>
+          <p class="peringatan" id="peringatan" hidden></p>
+          <div class="aksi-hasil">
+            <button class="btn" type="button" id="tombol-salin" disabled>Salin ringkasan</button>
+            <button class="btn" type="button" id="tombol-banding" disabled>Bandingkan semua model</button>
+            <span class="status-salin" id="status-salin" aria-live="polite"></span>
+          </div>
+          <div class="banding" id="banding" hidden></div>
+          <p class="catatan" id="uji-coba" hidden>Model yang berjalan masih versi uji coba, belum model final.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="batch" id="batch" hidden aria-live="polite">
+      <div class="wadah">
+        <div class="batch-kepala"><h2>Hasil beberapa foto</h2><button class="btn" id="unduh-csv" type="button" hidden>Unduh CSV</button></div>
+        <div class="progres" id="progres" hidden><span id="progres-isi"></span></div>
+        <p class="catatan" id="batch-status"></p>
+        <div class="ringkas" id="ringkas"></div>
+        <div class="gulung">
+          <table class="batch-tabel"><thead><tr><th>Foto</th><th>Nama</th><th>Penilaian</th><th>Keyakinan</th><th id="kolom-asli" hidden>Sebenarnya</th></tr></thead><tbody id="batch-isi"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagian abu" id="dataset">
+      <div class="wadah teks">
+        <h2>Dataset</h2>
+        <p>Foto berasal dari Tomatoes Dataset di Kaggle (diunggah oleh enalis): 7.226 foto berukuran 256 x 256 piksel dalam empat kelas. Sebanyak 62 foto kembar dibuang sebelum training, karena 13 di antaranya ada di bagian latih dan validasi sekaligus. Sisanya, 7.164 foto, dibagi per kelas menjadi data latih, validasi, dan uji dengan proporsi 70, 15, dan 15 persen.</p>
+        <div class="gulung" id="tabel-data"><p class="catatan">Memuat data&hellip;</p></div>
+        <p>Kelas Damaged paling sedikit contohnya, sehingga training memakai bobot kelas dan evaluasi melaporkan F1 makro selain akurasi.</p>
+      </div>
+    </section>
+
+    <section class="bagian" id="model">
+      <div class="wadah teks">
+        <h2>Model dan hasil pengujian</h2>
+        <p>Dua model dilatih pada data yang sama. CNN dibuat sendiri dengan empat blok konvolusi dan dilatih dari awal pada foto 128 piksel. EfficientNetB0 memakai bobot ImageNet lalu disesuaikan pada foto 224 piksel. Pilihan Gabungan merata-ratakan probabilitas dari keduanya. Semua angka di bawah dihitung pada data uji yang tidak dipakai saat training maupun tuning.</p>
+        <div class="gulung" id="tabel-model"><p class="catatan">Memuat hasil pengujian&hellip;</p></div>
+
+        <h3>Matriks kebingungan</h3>
+        <p>Baris menunjukkan kelas sebenarnya, kolom menunjukkan tebakan model. Angka di luar diagonal adalah foto yang salah dinilai.</p>
+        <div class="baris-model">
+          <fieldset class="segmen" id="pilih-cm" aria-label="Model untuk matriks kebingungan"></fieldset>
+        </div>
+        <div class="gulung" id="tabel-cm"></div>
+      </div>
+    </section>
+
+    <section class="bagian abu" id="peta">
+      <div class="wadah teks">
+        <h2>Membaca peta panas</h2>
+        <p>Peta panas dibuat dengan Grad-CAM. Metode ini menghitung bagian foto yang paling memengaruhi skor kelas yang dipilih model, lalu mewarnainya dari kuning ke merah. Area yang menyala di tubuh tomat berarti model memang memperhatikan tomatnya. Kalau yang menyala latar atau bayangan, tebakan itu patut diragukan.</p>
+      </div>
+    </section>
+
+    <section class="bagian" id="batasan">
+      <div class="wadah teks">
+        <h2>Batasan</h2>
+        <ul>
+          <li>Model dilatih dengan foto satu tomat di latar sederhana. Foto berisi banyak tomat atau latar ramai belum tentu dinilai dengan benar.</li>
+          <li>Aplikasi ini mengklasifikasikan seluruh foto, bukan mendeteksi tomat. Foto yang bukan tomat tetap mendapat salah satu dari empat label. Peringatan hanya muncul jika keyakinan model di bawah 55%.</li>
+          <li>Kesalahan terbanyak adalah foto Old yang ditebak Damaged, karena tomat yang terlalu matang sering terlihat mirip tomat rusak.</li>
+          <li>Angka pada tabel berasal dari satu kali pembagian data dan satu kali training. Selisih kecil antar model, misalnya CNN dan EfficientNet, belum tentu bermakna.</li>
+          <li>Waktu per foto diukur di Google Colab, bukan di server aplikasi ini.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bagian abu" id="tentang">
+      <div class="wadah teks">
+        <h2>Tentang proyek</h2>
+        <p>Dibuat untuk Ujian Akhir Praktikum Machine Learning, Laboratorium Informatika, Universitas Muhammadiyah Malang, tahun 2026. Model dibuat dengan TensorFlow dan Keras, aplikasinya dengan Flask.</p>
+        {% if profil.nama %}<p>Disusun oleh {{ profil.nama }}{% if profil.nim %} ({{ profil.nim }}){% endif %}{% if profil.kelas %}, kelas {{ profil.kelas }}{% endif %}.</p>{% endif %}
+        {% if profil.repo %}<p>Kode sumber: <a href="{{ profil.repo }}" rel="noopener">{{ profil.repo }}</a></p>{% endif %}
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wadah"><p>Cek Tomat. Hasil penilaian bersifat perkiraan dan tidak menggantikan pemeriksaan langsung.</p></div>
+  </footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
