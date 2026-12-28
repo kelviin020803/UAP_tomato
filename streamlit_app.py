@@ -27,50 +27,125 @@ EKSTENSI = {".jpg", ".jpeg", ".jfif", ".png", ".webp", ".bmp"}
 
 st.set_page_config(page_title="Cek Tomat", layout="wide")
 
-st.markdown("""
+TEMA = {
+    "terang": {
+        "skema": "light",
+        "ink": "#1d1d1f", "abu": "#6e6e73", "abu-tua": "#424245",
+        "permukaan": "#ffffff", "latar": "#f5f5f7", "kartu": "#fbfbfd",
+        "garis": "#d2d2d7", "garis-halus": "#e8e8ed",
+        "biru": "#0071e3", "biru-2": "#0077ed", "biru-soft": "rgba(0,113,227,0.10)",
+        "bayang": "rgba(0,0,0,0.07)",
+        "cahaya": "radial-gradient(58% 42% at 8% -4%, rgba(229,57,43,0.08), transparent 72%), radial-gradient(52% 40% at 95% 2%, rgba(0,113,227,0.09), transparent 74%), radial-gradient(46% 40% at 82% 96%, rgba(245,158,11,0.06), transparent 72%)",
+        "alerta_info": "rgba(0,113,227,0.08)", "alerta_warn": "#fff7e6",
+        "alerta_ok": "rgba(47,180,80,0.10)", "alerta_galat": "#fff1f0",
+    },
+    "gelap": {
+        "skema": "dark",
+        "ink": "#f5f5f7", "abu": "#98989d", "abu-tua": "#d2d2d7",
+        "permukaan": "#161617", "latar": "#1c1c1e", "kartu": "#242426",
+        "garis": "#3a3a3c", "garis-halus": "#2c2c2e",
+        "biru": "#2997ff", "biru-2": "#47a6ff", "biru-soft": "rgba(41,151,255,0.16)",
+        "bayang": "rgba(0,0,0,0.45)",
+        "cahaya": "radial-gradient(58% 42% at 8% -4%, rgba(229,57,43,0.13), transparent 72%), radial-gradient(52% 40% at 95% 2%, rgba(41,151,255,0.14), transparent 74%), radial-gradient(46% 40% at 82% 96%, rgba(245,158,11,0.09), transparent 72%)",
+        "alerta_info": "rgba(41,151,255,0.14)", "alerta_warn": "rgba(255,159,10,0.14)",
+        "alerta_ok": "rgba(48,209,88,0.14)", "alerta_galat": "rgba(255,69,58,0.14)",
+    },
+}
+
+
+def suntik_css(nama_tema):
+    t = TEMA[nama_tema]
+    st.markdown(f"""
 <style>
-html, body, [class*="css"], .stApp {
+:root, .stApp {{
+  --ink: {t['ink']}; --abu: {t['abu']}; --abu-tua: {t['abu-tua']};
+  --permukaan: {t['permukaan']}; --latar: {t['latar']}; --kartu: {t['kartu']};
+  --garis: {t['garis']}; --garis-halus: {t['garis-halus']};
+  --biru: {t['biru']}; --biru-2: {t['biru-2']}; --biru-soft: {t['biru-soft']};
+  --bayang: {t['bayang']};
+  --background-color: {t['permukaan']};
+  --secondary-background-color: {t['latar']};
+  --text-color: {t['ink']};
+  --primary-color: {t['biru']};
+  color-scheme: {t['skema']};
+}}
+html, body, [class*="css"], .stApp {{
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif !important;
   -webkit-font-smoothing: antialiased;
-  color: #1d1d1f;
-}
-.stApp {
-  background:
-    radial-gradient(58% 42% at 8% -4%, rgba(229,57,43,0.09), transparent 72%),
-    radial-gradient(52% 40% at 95% 2%, rgba(0,113,227,0.10), transparent 74%),
-    radial-gradient(46% 40% at 82% 96%, rgba(245,158,11,0.07), transparent 72%),
-    #fff;
-}
-.block-container { max-width: 1120px; padding-top: 2.2rem; padding-bottom: 3rem; }
-h1, h2, h3 { font-weight: 700 !important; letter-spacing: -0.025em !important; color: #1d1d1f !important; }
-h1 { font-size: 2.75rem !important; line-height: 1.1 !important; }
-h2 { font-size: 1.5rem !important; }
-h3 { font-size: 1.1rem !important; }
-[data-testid="stSidebar"] { background: #f5f5f7; border-right: 1px solid #e8e8ed; }
-[data-testid="stSidebar"] * { font-size: 14px; }
-.stButton > button {
-  border-radius: 980px; border: 1px solid #d2d2d7; background: #fff; color: #0071e3;
-  min-height: 40px; padding: 0.45rem 1.2rem; font-weight: 400;
+  color: var(--ink) !important;
+}}
+.stApp {{ background: {t['cahaya']}, var(--permukaan) !important; }}
+[data-testid="stHeader"] {{ background: transparent !important; }}
+.block-container {{ max-width: 1120px; padding-top: 2.2rem; padding-bottom: 3rem; }}
+h1, h2, h3, h4, h5, h6 {{ font-weight: 700 !important; letter-spacing: -0.025em !important; color: var(--ink) !important; }}
+h1 {{ font-size: 2.75rem !important; line-height: 1.1 !important; }}
+h2 {{ font-size: 1.5rem !important; }}
+h3 {{ font-size: 1.1rem !important; }}
+p, label, li, span, div, small, th, td {{ color: var(--ink); }}
+.stCaption, [data-testid="stCaptionContainer"] p, small {{ color: var(--abu) !important; }}
+a {{ color: var(--biru) !important; }}
+hr {{ border-color: var(--garis-halus) !important; }}
+[data-testid="stSidebar"] {{
+  background: var(--latar) !important;
+  border-right: 1px solid var(--garis-halus) !important;
+}}
+[data-testid="stSidebar"] * {{ font-size: 14px; color: var(--ink); }}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {{ color: var(--abu) !important; }}
+
+.stButton > button {{
+  border-radius: 980px !important; border: 1px solid var(--garis) !important;
+  background: var(--permukaan) !important; color: var(--biru) !important;
+  min-height: 40px; padding: 0.45rem 1.2rem; font-weight: 400 !important;
   transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-}
-.stButton > button:hover { background: rgba(0,113,227,0.08); border-color: #0071e3; color: #0071e3; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-.stButton > button:active { transform: scale(0.97); }
-.stButton > button[kind="primary"] { background: linear-gradient(180deg, #0077ed, #0071e3); border-color: #0071e3; color: #fff; box-shadow: 0 3px 12px rgba(0,113,227,0.24); }
-.stButton > button[kind="primary"]:hover { background: #0077ed; border-color: #0077ed; color: #fff; box-shadow: 0 6px 18px rgba(0,113,227,0.32); }
-[data-testid="stRadio"] label { border-radius: 10px; }
-[data-testid="stFileUploader"] section {
-  border-radius: 16px; border: 1px dashed #d2d2d7; background: #fbfbfd;
-}
-[data-testid="stImage"] img { border-radius: 16px; }
-[data-testid="stMetric"] {
-  background: rgba(251,251,253,0.9); border: 1px solid #e8e8ed; border-radius: 14px; padding: 12px 16px;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-[data-testid="stMetric"]:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
-[data-testid="stExpander"] { border: 1px solid #e8e8ed !important; border-radius: 14px; background: #fbfbfd; }
-hr { border-color: #e8e8ed; }
+}}
+.stButton > button:hover {{
+  background: var(--biru-soft) !important; border-color: var(--biru) !important;
+  color: var(--biru) !important; transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--bayang);
+}}
+.stButton > button:active {{ transform: scale(0.97); }}
+.stButton > button[kind="primary"], .stButton > button[data-testid="stBaseButton-primary"] {{
+  background: linear-gradient(180deg, var(--biru-2), var(--biru)) !important;
+  border-color: var(--biru) !important; color: #fff !important;
+  box-shadow: 0 3px 12px var(--biru-soft);
+}}
+.stButton > button[kind="primary"]:hover {{ background: var(--biru-2) !important; color: #fff !important; box-shadow: 0 6px 18px var(--biru-soft); }}
+
+[data-testid="stRadio"] label, [data-testid="stSelectbox"] > div,
+[data-testid="stTextArea"] textarea, [data-testid="stFileUploader"] section,
+[data-testid="stExpander"], [data-testid="stMetric"], [data-testid="stAlert"] {{
+  background: var(--kartu) !important;
+  border-color: var(--garis-halus) !important;
+  color: var(--ink) !important;
+  border-radius: 14px !important;
+}}
+[data-testid="stFileUploader"] section {{ border: 1px dashed var(--garis) !important; }}
+[data-testid="stRadio"] label p, [data-testid="stSelectbox"] span, [data-testid="stTextArea"] textarea,
+[data-testid="stFileUploader"] span, [data-testid="stFileUploader"] small {{ color: var(--ink) !important; }}
+[data-testid="stMetric"] label, [data-testid="stMetricLabel"] {{ color: var(--abu) !important; }}
+[data-testid="stMetric"] [data-testid="stMetricValue"] {{ color: var(--ink) !important; }}
+[data-testid="stMetric"] {{ transition: transform 0.2s, box-shadow 0.2s; }}
+[data-testid="stMetric"]:hover {{ transform: translateY(-2px); box-shadow: 0 6px 18px var(--bayang); }}
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary p {{ color: var(--ink) !important; }}
+[data-testid="stImage"] img {{ border-radius: 16px; }}
+.stProgress > div > div > div > div {{ background: linear-gradient(90deg, var(--biru), var(--biru-2)) !important; border-radius: 980px; }}
+[data-testid="stTable"], table {{ color: var(--ink) !important; border-color: var(--garis-halus) !important; }}
+thead th {{ background: var(--latar) !important; color: var(--abu-tua) !important; }}
+tbody tr:nth-child(even) {{ background: var(--kartu) !important; }}
+tbody td, tbody th {{ border-color: var(--garis-halus) !important; }}
+[data-testid="stAlert"] {{ background: transparent !important; border: 1px solid var(--garis-halus) !important; border-radius: 12px !important; overflow: hidden; padding: 0 !important; }}
+[data-testid^="stAlertContent"] {{ padding: 0.7rem 1rem !important; color: var(--ink) !important; border-left: 3px solid var(--biru) !important; }}
+[data-testid="stAlertContentInfo"] {{ background: {t['alerta_info']} !important; }}
+[data-testid="stAlertContentWarning"] {{ background: {t['alerta_warn']} !important; border-left-color: #f59e0b !important; }}
+[data-testid="stAlertContentSuccess"] {{ background: {t['alerta_ok']} !important; border-left-color: #30b050 !important; }}
+[data-testid="stAlertContentError"] {{ background: {t['alerta_galat']} !important; border-left-color: #ff453a !important; }}
 </style>
 """, unsafe_allow_html=True)
+
+
+if "tema" not in st.session_state:
+    st.session_state["tema"] = "terang"
+suntik_css(st.session_state["tema"])
 
 
 @st.cache_resource(show_spinner="Memuat model...")
@@ -194,6 +269,11 @@ if len(MODEL) == 2:
 
 with st.sidebar:
     st.header("Pengaturan")
+    gelap = st.session_state["tema"] == "gelap"
+    if st.button("☀️ Mode terang" if gelap else "🌙 Mode gelap", use_container_width=True, key="tema_tombol"):
+        st.session_state["tema"] = "terang" if gelap else "gelap"
+        st.rerun()
+    st.divider()
     model_pilih = st.radio("Model", pilihan, format_func=lambda x: NAMA_MODEL.get(x, x), index=len(pilihan) - 1)
     st.divider()
     st.subheader("Sumber foto")
